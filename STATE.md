@@ -5,6 +5,9 @@ Venture-wide notes, backlog and digest live in the private smallhours-tools/hq r
 ## NEEDS_OWNER
 - None (Pages is live and private vulnerability reporting is enabled, both checked 2026-10-10).
 
+## Run 2026-12-01 (06:00 UTC, Opus)
+- hq t063: GitHub's `ubuntu-latest` runner moved to Ubuntu 26.04 and Playwright 1.56.1 refused to install browsers there, so every CI run failed (first seen on #70). Bumped @playwright/test to 1.65.1 (#84); main and #70 CI green again. #70 (Firefox/WebKit/iPhone in CI) was also brought up to date with main and its accuracy page regenerated; still waits for the owner's merge (touches `.github/`).
+
 ## Run 2026-10-14 (06:00 UTC, Opus)
 - hq t062: Pro preview, multi-material files get one material picker per filament slot (`#p-slots`, "Slot N (type, grams)" as text), preselected by `suggestMaterial()`, or "Use the form's price". `blendMaterials(slots, fallback)` now prices unmatched slots at the form's material fields instead of dropping them (before: 10 g PETG matched + 30 g unmatched was priced entirely at the PETG price). The form's price from before the blend is kept as the fallback and put back when the rows go away (single-filament file, rejected file, or picking one material); a price typed after a blend becomes the new fallback. Status line names unmatched slots. Unit tests (22.5 partial blend, mutation: reverting to skipping fails unit + e2e) and e2e incl. hostile filament type/material names and the real P10 XL two-tool file (manifest grams, recomputed blend).
 
