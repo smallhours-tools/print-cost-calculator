@@ -13,7 +13,7 @@
     "testing-page": "UPDATE_TESTING_PAGE=1 vitest run src/testing-page.test.ts"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1",
+    "@playwright/test": "1.65.1",
     "@types/node": "22.9.0",
     "typescript": "5.6.3",
     "vite": "5.4.10",
